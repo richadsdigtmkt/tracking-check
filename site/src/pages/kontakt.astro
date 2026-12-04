@@ -37,6 +37,12 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       var match = packages.filter(function (p) { return p[0] === paket; })[0];
       if (match) f.message.value = 'Ich interessiere mich für: ' + match[1] + '\n\n';
       var api = (apiUrl || '').replace(/\/$/, '');
+      // Token firmado del servidor al cargar la página: filtra envíos automáticos.
+      var formToken = null;
+      var getToken = function () {
+        return fetch(api + '/api/form-token').then(function (r) { return r.json(); }).then(function (j) { formToken = j.token; return j.token; });
+      };
+      if (api) getToken().catch(function () {});
       f.addEventListener('submit', function (e) {
         e.preventDefault();
         err.textContent = '';
@@ -50,7 +56,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           return;
         }
         var btn = document.getElementById('contactBtn'); btn.disabled = true;
-        fetch(api + '/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) })
+        var ready = formToken ? Promise.resolve(formToken) : getToken().then(function (t) { return new Promise(function (ok) { setTimeout(function () { ok(t); }, 2500); }); });
+        ready.then(function (t) { d.token = t; return fetch(api + '/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) }); })
           .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
           .then(function (res) { if (!res.ok) { err.textContent = res.j.error || 'Senden fehlgeschlagen.'; return; } done(); })
           .catch(function () { err.textContent = 'Verbindungsfehler. Bitte schreiben Sie direkt an ' + email + '.'; })

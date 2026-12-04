@@ -9,6 +9,10 @@ const MAX_CONCURRENT = Number(process.env.MAX_CONCURRENT || 2);
 const SCANS_PER_HOUR = Number(process.env.SCANS_PER_HOUR || 10);
 const LEAD_WEBHOOK_URL = process.env.LEAD_WEBHOOK_URL || '';
 const LEAD_WEBHOOK_SECRET = process.env.LEAD_WEBHOOK_SECRET || '';
+// Clave para firmar los tokens de formulario. Si no hay variable, se deriva del secreto del webhook.
+const TOKEN_SECRET = process.env.TOKEN_SECRET || (LEAD_WEBHOOK_SECRET ? 'tc:' + LEAD_WEBHOOK_SECRET : crypto.randomBytes(32).toString('hex'));
+const LEADS_PER_HOUR = Number(process.env.LEADS_PER_HOUR || 3);
+const LEADS_PER_DAY = Number(process.env.LEADS_PER_DAY || 6);
 
 const app = express();
 app.set('trust proxy', true);
@@ -20,7 +24,7 @@ app.use('/api', (req, res, next) => {
   const origin = req.headers.origin;
   if (origin && ALLOWED_ORIGINS.includes(origin)) {
     res.set('Access-Control-Allow-Origin', origin);
-    res.set('Access-Control-Allow-Methods', 'POST, OPTIONS');
+    res.set('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
     res.set('Access-Control-Allow-Headers', 'Content-Type');
     res.set('Vary', 'Origin');
   }
@@ -96,16 +100,78 @@ app.post('/api/scan', async (req, res) => {
 });
 
 function publicView(id, report) {
-  return { scanId: id, url: report.finalUrl || report.url, level: report.level, headline: report.headline, checks: report.checks };
+  const url = report.finalUrl || report.url;
+  return { scanId: id, token: signToken('scan', url), url, level: report.level, headline: report.headline, checks: report.checks };
 }
+
+// --- protección del formulario de leads ---
+// Token firmado: demuestra que la petición viene de una página nuestra (o de un análisis real)
+// y cuándo se cargó. Sin estado, así funciona aunque Cloud Run tenga varias instancias.
+function signToken(kind, url = '') {
+  const payload = Buffer.from(JSON.stringify({ k: kind, t: Date.now(), u: url })).toString('base64url');
+  const mac = crypto.createHmac('sha256', TOKEN_SECRET).update(payload).digest('base64url');
+  return `${payload}.${mac}`;
+}
+function readToken(token) {
+  const [payload, mac] = String(token || '').split('.');
+  if (!payload || !mac) return null;
+  const good = crypto.createHmac('sha256', TOKEN_SECRET).update(payload).digest('base64url');
+  if (mac.length !== good.length || !crypto.timingSafeEqual(Buffer.from(mac), Buffer.from(good))) return null;
+  try {
+    return JSON.parse(Buffer.from(payload, 'base64url').toString());
+  } catch {
+    return null;
+  }
+}
+const MIN_FORM_MS = 2000;
+const MAX_FORM_MS = 24 * 3600_000;
+// Patrones de inyección de plantillas o código: ninguna persona los escribe en un formulario de contacto.
+const PROBE_RE = /\{\{|\}\}|\$\{|<%|%>|#\{|<script|javascript:|process\.env|\bENV\[/i;
+const TEST_DOMAIN_RE = /@(?:[a-z0-9-]+\.)*(?:example\.(?:com|org|net)|test|invalid|localhost)$/i;
+// Evita que un texto que empieza por = + - @ se convierta en fórmula al llegar a la hoja de cálculo.
+const sheetSafe = (v) => (typeof v === 'string' && /^[=+\-@\t\r]/.test(v) ? `'${v}` : v);
+
+const leadHits = new Map();
+function leadLimited(ip) {
+  const now = Date.now();
+  const list = (leadHits.get(ip) || []).filter((t) => now - t < 24 * 3600_000);
+  const lastHour = list.filter((t) => now - t < 3600_000).length;
+  if (lastHour >= LEADS_PER_HOUR || list.length >= LEADS_PER_DAY) return true;
+  list.push(now);
+  leadHits.set(ip, list);
+  return false;
+}
+
+app.get('/api/form-token', (_req, res) => res.json({ token: signToken('form') }));
 
 app.post('/api/lead', async (req, res) => {
   const b = req.body || {};
-  if (b.website) return res.json({ ok: true }); // honeypot: los bots rellenan este campo
+  const drop = (reason) => {
+    // Se responde "ok" para no enseñar al bot qué le ha delatado.
+    console.log(JSON.stringify({ type: 'lead_dropped', reason }));
+    return res.json({ ok: true });
+  };
+  const origin = req.headers.origin;
+  if (ALLOWED_ORIGINS.length && !ALLOWED_ORIGINS.includes(origin)) return drop('origin');
+  if (b.website) return drop('honeypot');
+  const source = String(b.source || '');
+  if (!['checker', 'kontakt'].includes(source)) return drop('source');
+  const tok = readToken(b.token);
+  if (!tok) return drop('token');
+  const age = Date.now() - tok.t;
+  if (age < MIN_FORM_MS) return drop('too_fast');
+  if (age > MAX_FORM_MS) return res.status(400).json({ error: 'Die Seite ist abgelaufen. Bitte laden Sie sie neu und senden Sie das Formular erneut.' });
+  if (source === 'checker' && tok.k !== 'scan') return drop('token_kind');
+  const fields = ['name', 'email', 'phone', 'company', 'message', 'url'].map((k) => String(b[k] || ''));
+  if (fields.some((v) => PROBE_RE.test(v))) return drop('probe');
+
   const email = String(b.email || '').trim().slice(0, 200);
   const name = String(b.name || '').trim().slice(0, 120);
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return res.status(400).json({ error: 'Bitte geben Sie eine gültige E-Mail-Adresse ein.' });
+  if (TEST_DOMAIN_RE.test(email)) return drop('test_domain');
+  if (/https?:\/\/|www\./i.test(name)) return drop('url_in_name');
   if (!b.privacy) return res.status(400).json({ error: 'Bitte bestätigen Sie die Datenschutzerklärung.' });
+  if (leadLimited(req.ip)) return res.status(429).json({ error: 'Zu viele Anfragen in kurzer Zeit. Bitte schreiben Sie direkt per E-Mail.' });
   const stored = results.get(b.scanId);
 
   const lead = {
@@ -115,8 +181,8 @@ app.post('/api/lead', async (req, res) => {
     phone: String(b.phone || '').trim().slice(0, 50),
     company: String(b.company || '').trim().slice(0, 150),
     message: String(b.message || '').trim().slice(0, 3000),
-    source: String(b.source || 'checker').slice(0, 30),
-    url: stored ? stored.data.report.finalUrl || stored.data.report.url : String(b.url || '').slice(0, 300),
+    source,
+    url: stored ? stored.data.report.finalUrl || stored.data.report.url : (tok.k === 'scan' && tok.u) || String(b.url || '').slice(0, 300),
     level: stored ? stored.data.report.level : '',
     headline: stored ? stored.data.report.headline : '',
     problems: stored ? stored.data.report.checks.filter((c) => c.status === 'fail' || c.status === 'warn').map((c) => c.title).join(' | ') : '',
@@ -130,7 +196,7 @@ app.post('/api/lead', async (req, res) => {
       const r = await fetch(LEAD_WEBHOOK_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ secret: LEAD_WEBHOOK_SECRET, ...lead }),
+        body: JSON.stringify({ secret: LEAD_WEBHOOK_SECRET, ...Object.fromEntries(Object.entries(lead).map(([k, v]) => [k, sheetSafe(v)])) }),
         redirect: 'follow',
       });
       if (!r.ok) console.error('lead webhook status', r.status);

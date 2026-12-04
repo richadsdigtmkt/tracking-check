@@ -14,7 +14,7 @@
     { status: 'fail', title: 'Google-Tags senden Daten vor der Einwilligung', detail: 'Bevor der Besucher etwas angeklickt hat, gehen bereits Daten an Google, ohne Einwilligungssignal.' },
     { status: 'fail', title: 'Tracking-Cookies vor der Einwilligung gesetzt', detail: 'Ohne Zustimmung gesetzt: _ga (Google Analytics), _gcl_au (Google Ads).' }
   ] };
-  var scanId = null, lastUrl = '', stepTimer = null;
+  var scanId = null, scanToken = null, lastUrl = '', stepTimer = null;
   var esc = function (s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; };
   var labels = { fail: 'Kritisch', warn: 'Prüfen', ok: 'OK', info: 'Hinweis' };
   var order = { fail: 0, warn: 1, info: 2, ok: 3 };
@@ -67,6 +67,7 @@
 
   function render(r) {
     scanId = r.scanId;
+    scanToken = r.token || null;
     $('light').className = 'light ' + r.level;
     $('headline').textContent = r.headline;
     $('checkedUrl').textContent = r.url;
@@ -83,7 +84,7 @@
     e.preventDefault();
     var f = e.target;
     $('leadError').textContent = '';
-    var data = { source: 'checker', scanId: scanId, url: lastUrl, name: f.name.value, email: f.email.value, phone: f.phone.value, website: f.website.value, privacy: f.privacy.checked };
+    var data = { source: 'checker', scanId: scanId, token: scanToken, url: lastUrl, name: f.name.value, email: f.email.value, phone: f.phone.value, website: f.website.value, privacy: f.privacy.checked };
     if (!data.privacy) { $('leadError').textContent = 'Bitte bestätigen Sie die Datenschutzerklärung.'; return; }
     if (DEMO) { f.style.display = 'none'; $('thanks').style.display = 'block'; return; }
     $('leadBtn').disabled = true;

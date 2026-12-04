@@ -79,9 +79,10 @@ test('formulario sin eventos sale crítico', { timeout: 90000 }, async () => {
   assert.strictEqual(byId(body, 'leads').status, 'fail', JSON.stringify(body.checks));
 });
 
-test('lead se acepta y el honeypot no rompe', async () => {
-  const ok = await fetch(appBase + '/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: 'a@b.de', privacy: true }) });
-  assert.strictEqual(ok.status, 200);
-  const bad = await fetch(appBase + '/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: 'nope', privacy: true }) });
-  assert.strictEqual(bad.status, 400);
+test('lead se acepta con token y rechaza un email inválido', async () => {
+  const { token } = await (await fetch(appBase + '/api/form-token')).json();
+  await new Promise((r) => setTimeout(r, 2100));
+  const send = (email) => fetch(appBase + '/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ source: 'kontakt', token, email, privacy: true }) });
+  assert.strictEqual((await send('a@b.de')).status, 200);
+  assert.strictEqual((await send('nope')).status, 400);
 });
