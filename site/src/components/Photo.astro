@@ -1,0 +1,11 @@
+---
+// Foto ligera: WebP en dos tamaños con JPG de respaldo, carga diferida por defecto.
+interface Props { name: string; alt: string; small: number; large: number; ratio: number; sizes?: string; eager?: boolean; class?: string }
+const { name, alt, small, large, ratio, sizes = '(max-width: 760px) 100vw, 720px', eager = false, class: cls } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const u = (w: number, ext: string) => `${base}/img/${name}-${w}.${ext}`;
+---
+<picture class={cls}>
+  <source type="image/webp" srcset={`${u(small, 'webp')} ${small}w, ${u(large, 'webp')} ${large}w`} sizes={sizes} />
+  <img src={u(small, 'jpg')} width={small} height={Math.round(small / ratio)} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" style="width:100%;height:auto;display:block;border-radius:14px" />
+</picture>

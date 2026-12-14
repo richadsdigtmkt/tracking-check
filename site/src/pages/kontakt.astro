@@ -1,11 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
 import { API_URL, CONTACT_EMAIL, PACKAGES } from '../config';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 <Base title="Kontakt und Anfrage" description="Schicken Sie mir Ihre Website und erhalten Sie eine Einschätzung und einen Festpreis für Ihr Tracking-Setup.">
   <section class="page-head narrow">
     <h1>Anfrage senden</h1>
+    <div class="contact-me"><Photo name="portrait" small={400} large={800} ratio={0.8} sizes="120px" alt="Ricard Rodríguez" /><p class="small muted">Ihre Anfrage geht direkt an mich, nicht an ein Callcenter oder Vertriebsteam.</p></div>
     <p class="lead">Schreiben Sie mir kurz, um welche Website es geht und was Sie vorhaben. Sie erhalten in der Regel innerhalb eines Werktags eine Antwort mit Einschätzung und Festpreis.</p>
   </section>
   <div class="card narrow">
@@ -66,3 +68,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     })();
   </script>
 </Base>
+
+<style>
+  .contact-me { display:flex; gap:16px; align-items:center; margin:8px 0 4px; }
+  .contact-me :global(picture) { width:88px; flex:none; }
+  .contact-me :global(img) { border-radius:50% !important; aspect-ratio:1; object-fit:cover; object-position:50% 8%; }
+</style>

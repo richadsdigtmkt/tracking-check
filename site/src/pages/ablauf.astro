@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
 import CtaBand from '../components/CtaBand.astro';
 const steps = [
   { t: 'Anfrage oder kostenloser Test', d: 'Sie schicken mir Ihre Website über das Kontaktformular oder fordern nach dem Test eine Auswertung an.' },
@@ -15,6 +16,7 @@ const steps = [
     <h1>So läuft die Zusammenarbeit</h1>
     <p class="lead">Klare Schritte, ein fester Preis und nichts geht live, ohne dass Sie es freigegeben haben.</p>
   </section>
+  <div class="narrow" style="margin-bottom:28px"><Photo name="call" small={720} large={1200} ratio={1.5} alt="Ricard im Videocall mit einer Kundin, daneben ein Dashboard mit Auswertungen" /></div>
   <ol class="steps-list narrow">
     {steps.map((s) => (<li><h3>{s.t}</h3><p>{s.d}</p></li>))}
   </ol>

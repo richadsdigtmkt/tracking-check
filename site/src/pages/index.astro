@@ -1,10 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
 import Checker from '../components/Checker.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { isPublished } from '../lib/posts';
 import { getCollection } from 'astro:content';
-import { BRAND, PACKAGES, CONTACT_EMAIL } from '../config';
+import { BRAND, PACKAGES, CONTACT_EMAIL, OWNER } from '../config';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const posts = (await getCollection('blog', isPublished))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
@@ -96,6 +97,16 @@ const schema = {
   </div>
   <p style="margin-top:18px"><a class="btn ghost" href={`${base}/preise/`}>Pakete und Preise ansehen</a></p>
 
+  <section class="who">
+    <Photo name="laptop" small={720} large={1200} ratio={1.5} sizes="(max-width: 760px) 100vw, 480px" alt="Ricard richtet am Laptop das Tracking einer Website ein" />
+    <div>
+      <h2 style="margin-top:0">Wer hinter dem Test steht</h2>
+      <p>Ich bin {OWNER}, Spezialist für Tracking und Google Ads. Ich habe den Test gebaut, weil ich in Google-Ads-Konten immer wieder dieselben Fehler sehe: Conversions, die nie ankommen, und Tracking, das vor der Einwilligung startet.</p>
+      <p>Wenn Sie Hilfe brauchen, sprechen Sie direkt mit mir, auf Deutsch, zum Festpreis.</p>
+      <p><a href={`${base}/ueber-mich/`}>Mehr über mich</a></p>
+    </div>
+  </section>
+
   {posts.length > 0 && (
     <>
       <h2>Aus dem Blog</h2>
@@ -121,6 +132,9 @@ const schema = {
 </Base>
 
 <style>
+  .who { display:grid; grid-template-columns: minmax(0,480px) 1fr; gap:32px; align-items:center; margin:56px 0 10px; }
+  @media (max-width: 760px) { .who { grid-template-columns: 1fr; } }
+
   .faq { max-width: 760px; }
   .faq details { border-bottom: 1px solid var(--line); padding: 14px 0; }
   .faq summary { cursor: pointer; font-weight: 600; }
