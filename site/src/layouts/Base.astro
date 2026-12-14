@@ -70,5 +70,6 @@ const fullTitle = path === '/' ? title : `${title} | ${BRAND}`;
     </div>
   </footer>
   <ConsentBanner />
+  <script is:inline>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-wa]');if(a){(window.dataLayer=window.dataLayer||[]).push({event:'whatsapp_click',link_page:location.pathname});}});</script>
 </body>
 </html>

@@ -3,6 +3,8 @@
 export const BRAND = 'Tracking-Check';
 export const OWNER = 'Ricard';
 export const CONTACT_EMAIL = 'richadsdigitalmarketing@gmail.com';
+export const WHATSAPP = '34693690011';
+export const WHATSAPP_URL = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Hallo Ricard, ich habe eine Frage zu meinem Tracking: ')}`;
 
 // ID del contenedor de Google Tag Manager (GTM-XXXXXXX). Vacío = sin tracking ni banner de cookies.
 // GA4, Google Ads, Meta y Clarity se configuran dentro de GTM.
