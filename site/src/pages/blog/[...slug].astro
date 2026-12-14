@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import CtaBand from '../../components/CtaBand.astro';
+import Checker from '../../components/Checker.astro';
 import { isPublished } from '../../lib/posts';
 import { getCollection, render } from 'astro:content';
 import { BRAND, OWNER } from '../../config';
@@ -25,13 +26,32 @@ const schema = {
   mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href,
   inLanguage: 'de-DE',
 };
+const faq = post.data.faq;
+const faqSchema = faq && {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
 ---
-<Base title={post.data.title} description={post.data.description} schema={schema} ogType="article">
+<Base title={post.data.title} description={post.data.description} schema={faqSchema ? [schema, faqSchema] : schema} ogType="article">
   <article class="post narrow">
     <p class="small"><a href={`${base}/blog/`}>← Alle Artikel</a></p>
     <h1>{post.data.title}</h1>
     <div class="post-meta">{OWNER} · {fmt(post.data.date)}{post.data.updated && ` · aktualisiert am ${fmt(post.data.updated)}`}</div>
+    {post.data.checker && (
+      <section class="post-checker">
+        <h2 id="consent-mode-v2-direkt-hier-testen">Consent Mode v2 direkt hier testen</h2>
+        <p>Geben Sie Ihre Website ein. Der Test öffnet sie wie ein echter Besucher, prüft das Verhalten vor und nach der Einwilligung und zeigt das Ergebnis in rund 30 Sekunden.</p>
+        <Checker />
+      </section>
+    )}
     <Content />
+    {faq && (
+      <section class="post-faq">
+        <h2>Häufige Fragen</h2>
+        {faq.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
+      </section>
+    )}
     <aside class="author-box">
       <picture>
         <source srcset={`${base}/img/ricard-avatar.webp`} type="image/webp" />
@@ -47,6 +67,8 @@ const schema = {
 </Base>
 
 <style>
+  .post-checker { margin: 28px 0 36px; padding: 22px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+  .post-checker h2 { margin-top: 0; }
   .author-box { display: flex; gap: 18px; align-items: flex-start; margin-top: 40px; padding: 20px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
   .author-box img { width: 96px; height: 96px; border-radius: 50%; display: block; flex: none; }
   .author-box p { margin: 6px 0 0; font-size: 15px; color: var(--muted); }

@@ -54,4 +54,4 @@ Google Ads ordnet eine Conversion dem Tag des Klicks zu, nicht dem Tag des Absch
 
 Wenn Sie bei einem dieser Punkte hängen bleiben oder die Zahlen trotz allem nicht zusammenpassen, liegt es oft an einer Kombination aus mehreren Ursachen. Ein erster Schritt ist der [kostenlose Tracking-Check](/): Er zeigt in rund 30 Sekunden, ob Consent Mode v2 greift, welche Conversions eingerichtet sind und ob Ihr Formular überhaupt erfasst wird.
 
-Wenn Sie es danach sauber aufgesetzt haben möchten, [schreiben Sie mir](/kontakt/). Sie bekommen eine Einschätzung und einen Festpreis, bevor ich irgendetwas an Ihrem Konto ändere.
+Wenn Sie es danach sauber aufgesetzt haben möchten, [schreiben Sie mir](/kontakt/). Sie bekommen eine Einschätzung und einen Festpreis, bevor ich irgendetwas an Ihrem Konto ändere. Was die Pakete kosten, steht unter [Preise](/preise/).

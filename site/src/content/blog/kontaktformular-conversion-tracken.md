@@ -48,4 +48,4 @@ Unabhängig vom Weg gilt: Die Messung muss auch mit dem Cookie-Banner zusammenar
 
 Wird der Tag nicht ausgelöst oder gleich mehrfach, liegt das Problem bei der gewählten Methode.
 
-Schneller geht es mit dem [kostenlosen Tracking-Check](/): Er zeigt, ob auf Ihrer Seite ein Formular erkannt wird und ob dafür ein Ereignis oder eine Conversion eingerichtet ist. Wenn Sie es danach sauber aufgesetzt haben möchten, [schreiben Sie mir](/kontakt/). Sie erhalten vorab eine Einschätzung und einen Festpreis.
+Schneller geht es mit dem [kostenlosen Tracking-Check](/): Er zeigt, ob auf Ihrer Seite ein Formular erkannt wird und ob dafür ein Ereignis oder eine Conversion eingerichtet ist. Wenn Sie es danach sauber aufgesetzt haben möchten, [schreiben Sie mir](/kontakt/). Sie erhalten vorab eine Einschätzung und einen Festpreis. Wie das abläuft, sehen Sie unter [Ablauf](/ablauf/).

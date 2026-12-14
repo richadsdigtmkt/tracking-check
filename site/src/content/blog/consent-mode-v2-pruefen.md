@@ -1,7 +1,18 @@
 ---
-title: "Consent Mode v2 prüfen: 5 Anzeichen, dass Ihr Tracking nicht sauber läuft"
-description: "Woran Sie erkennen, ob Consent Mode v2 auf Ihrer Website richtig arbeitet, und wie Sie es in fünf Minuten selbst im Browser prüfen."
+title: "Consent Mode v2 testen: kostenloser Check und 5 Warnzeichen"
+description: "Consent Mode v2 kostenlos testen: Der Check zeigt in 30 Sekunden, ob Ihre Website Einwilligungssignale an Google sendet. Plus 5 Warnzeichen und die Prüfung im Browser."
 date: 2026-11-17
+updated: 2026-12-14
+checker: true
+faq:
+  - q: "Wie kann ich Consent Mode v2 kostenlos testen?"
+    a: "Am schnellsten mit dem Test oben auf dieser Seite: Er öffnet Ihre Website wie ein Besucher und prüft die Signale vor und nach der Einwilligung. Alternativ prüfen Sie im Browser über die Entwicklertools, ob Google-Anfragen die Parameter gcs und gcd enthalten."
+  - q: "Woran erkenne ich, dass Consent Mode v2 aktiv ist?"
+    a: "Jede Anfrage eines Google-Tags enthält dann den Parameter gcd und meist auch gcs. Vor der Zustimmung sollte gcs den Wert G100 haben, nach der Zustimmung G111."
+  - q: "Gilt Consent Mode v2 auch in der Schweiz?"
+    a: "Für Nutzer im Europäischen Wirtschaftsraum verlangt Google die Einwilligungssignale seit März 2024. Seit Juli 2024 gilt Googles EU-Richtlinie zur Nutzereinwilligung auch für Nutzer in der Schweiz. Wer Besucher aus Deutschland oder Österreich hat oder Remarketing und Conversion-Modellierung nutzen will, sollte Consent Mode v2 auch auf Schweizer Websites einrichten."
+  - q: "Was ist der Unterschied zwischen Basic und Advanced Mode?"
+    a: "Im Basic Mode laden die Google-Tags erst nach der Zustimmung. Im Advanced Mode laden sie sofort, senden vor der Zustimmung aber nur Signale ohne Cookies, mit denen Google fehlende Conversions schätzen kann."
 ---
 
 Viele Websites haben einen Cookie-Banner, und trotzdem stimmt das Tracking nicht. Entweder werden Daten erfasst, bevor der Besucher zugestimmt hat, oder Google Ads bekommt nach der Zustimmung nicht die Signale, die es braucht. Beides fällt im Alltag kaum auf, kostet aber Geld: im ersten Fall durch ein rechtliches Risiko, im zweiten durch Kampagnen, die mit lückenhaften Daten optimiert werden.
@@ -58,12 +69,20 @@ Sie brauchen nur Google Chrome und etwa fünf Minuten:
 5. Schauen Sie im Reiter **Anwendung** unter **Cookies** nach, ob schon `_ga`, `_gcl_au` oder `_fbp` gesetzt sind.
 6. Stimmen Sie im Banner zu und wiederholen Sie die Prüfung. Jetzt sollten Daten mit `G111` ankommen.
 
-Wenn Sie das nicht selbst machen möchten: Der [kostenlose Test auf dieser Website](../../) prüft genau diese Punkte automatisch und zeigt Ihnen das Ergebnis in rund 30 Sekunden.
+Wenn Sie das nicht selbst machen möchten: Der [Test oben auf dieser Seite](#consent-mode-v2-direkt-hier-testen) prüft genau diese Punkte automatisch und zeigt Ihnen das Ergebnis in rund 30 Sekunden.
+
+## Welche Tools gibt es, um Consent Mode v2 zu testen?
+
+- **Google Tag Assistant:** das offizielle Werkzeug von Google. Es zeigt für jeden Tag den Einwilligungsstatus, setzt aber voraus, dass Sie wissen, wonach Sie suchen.
+- **Checker von Cookie-Banner-Anbietern:** einige Anbieter wie CookieYes haben eigene kostenlose Tests. Sie prüfen vor allem, ob Consent Mode grundsätzlich vorhanden ist.
+- **Der Test auf dieser Seite:** prüft zusätzlich, ob vor der Einwilligung schon Cookies gesetzt werden, ob nach der Zustimmung die richtigen Signale ankommen und welche Conversions erkannt werden.
+
+Kein automatischer Test ersetzt einen Blick in den Google Tag Manager. Für eine erste Einschätzung reicht er aber fast immer.
 
 ## Was tun, wenn der Test Probleme findet?
 
 Meist liegt die Ursache in einer von drei Stellen: im Cookie-Banner, in der Konfiguration des Google Tag Managers oder in Tags, die an GTM vorbei direkt im Code der Website stehen. Welche es ist, lässt sich nur am konkreten Setup sagen.
 
-Wenn Sie Hilfe brauchen, schicken Sie mir Ihre Website über das [Kontaktformular](../../kontakt/). Sie erhalten eine Einschätzung und einen Festpreis für die Umsetzung.
+Wenn Sie Hilfe brauchen, schicken Sie mir Ihre Website über das [Kontaktformular](/kontakt/). Sie erhalten eine Einschätzung und einen Festpreis für die Umsetzung. Die Pakete finden Sie unter [Preise](/preise/), den Ablauf der Zusammenarbeit unter [Ablauf](/ablauf/).
 
 *Dieser Artikel ersetzt keine Rechtsberatung. Ob Basic oder Advanced Mode für Ihr Unternehmen passt, sollten Sie im Zweifel mit Ihrem Datenschutzbeauftragten klären.*

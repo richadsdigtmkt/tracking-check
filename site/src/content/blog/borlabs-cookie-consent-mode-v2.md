@@ -40,4 +40,4 @@ Borlabs, WordPress, Caching-Plugins und der Tag Manager werden unabhängig vonei
 
 Der [kostenlose Tracking-Check](/) erkennt Borlabs Cookie, klickt auf „Akzeptieren“ und zeigt, welche Signale vor und nach der Einwilligung an Google gehen, ob Cookies oder Pixel zu früh starten und welche Conversions eingerichtet sind.
 
-Wenn Sie die Verbindung sauber eingerichtet haben möchten, ohne den Banner zu wechseln, [schreiben Sie mir](/kontakt/). Sie bekommen vorab eine Einschätzung und einen Festpreis.
+Wenn Sie die Verbindung sauber eingerichtet haben möchten, ohne den Banner zu wechseln, [schreiben Sie mir](/kontakt/). Sie bekommen vorab eine Einschätzung und einen Festpreis. Die Pakete stehen unter [Preise](/preise/).

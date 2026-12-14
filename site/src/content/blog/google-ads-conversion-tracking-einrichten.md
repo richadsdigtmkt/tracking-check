@@ -77,4 +77,4 @@ Weitere Ursachen, wenn Conversions trotz Einrichtung fehlen, finden Sie im Artik
 
 ## Wenn Sie es prüfen oder einrichten lassen möchten
 
-Ob auf Ihrer Website schon eine Conversion eingerichtet ist und ob Consent Mode v2 greift, zeigt der [kostenlose Tracking-Check](/) in rund 30 Sekunden. Wenn Sie die Einrichtung lieber abgeben möchten, [schreiben Sie mir](/kontakt/). Sie bekommen vorab eine Einschätzung und einen Festpreis.
+Ob auf Ihrer Website schon eine Conversion eingerichtet ist und ob Consent Mode v2 greift, zeigt der [kostenlose Tracking-Check](/) in rund 30 Sekunden. Wenn Sie die Einrichtung lieber abgeben möchten, [schreiben Sie mir](/kontakt/). Sie bekommen vorab eine Einschätzung und einen Festpreis. Die Pakete stehen unter [Preise](/preise/).
