@@ -14,8 +14,10 @@ a { color: var(--brand); }
 /* Header */
 .site-header { background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 10; }
 .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 62px; flex-wrap: wrap; }
-.logo { font-weight: 800; letter-spacing: -0.02em; font-size: 20px; color: var(--ink); text-decoration: none; }
-.logo span { color: var(--brand); }
+.logo { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; letter-spacing: -0.02em; font-size: 20px; color: var(--ink); text-decoration: none; }
+.logo img { width: 30px; height: 30px; display: block; }
+.logo-text { font-weight: inherit; }
+.logo-text span { color: var(--brand); }
 .nav { display: flex; gap: 4px; flex-wrap: wrap; }
 .nav a { color: var(--ink); text-decoration: none; padding: 8px 10px; border-radius: 8px; font-size: 15px; font-weight: 550; }
 .nav a:hover, .nav a[aria-current="page"] { background: var(--brand-bg); color: var(--brand); }

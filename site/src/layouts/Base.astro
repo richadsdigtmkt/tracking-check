@@ -34,6 +34,7 @@ const fullTitle = path === '/' ? title : `${title} | ${BRAND}`;
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
   <link rel="icon" href={u('/favicon.svg')} type="image/svg+xml" />
+  <link rel="apple-touch-icon" href={u('/apple-touch-icon.png')} />
   <link rel="sitemap" href={u('/sitemap-index.xml')} />
   <meta property="og:type" content={ogType} />
   <meta property="og:title" content={fullTitle} />
@@ -46,7 +47,7 @@ const fullTitle = path === '/' ? title : `${title} | ${BRAND}`;
 <body>
   <header class="site-header">
     <div class="wrap">
-      <a class="logo" href={u('/')}>Tracking<span>-Check</span></a>
+      <a class="logo" href={u('/')}><img src={u("/logo.svg")} alt="" width="30" height="30" /><b class="logo-text">Tracking<span>-Check</span></b></a>
       <nav class="nav" aria-label="Hauptnavigation">
         {nav.map((n) => (
           <a href={u(n.href)} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>

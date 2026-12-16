@@ -30,6 +30,7 @@ const schema = {
       url: site,
       email: CONTACT_EMAIL,
       image: new URL(`${base}/img/ricard.jpg`, Astro.site).href,
+      logo: new URL(`${base}/logo-512.png`, Astro.site).href,
       areaServed: [{ '@type': 'Country', name: 'Deutschland' }, { '@type': 'Country', name: 'Österreich' }, { '@type': 'Country', name: 'Schweiz' }],
       knowsLanguage: ['de', 'en', 'es', 'ca'],
       address: { '@type': 'PostalAddress', addressLocality: 'Barcelona', addressCountry: 'ES' },
