@@ -2,6 +2,14 @@
 title: "Google Ads Conversions fehlen: 7 häufige Ursachen"
 description: "Anfragen und Verkäufe kommen herein, aber Google Ads zeigt kaum Conversions? Die sieben häufigsten Ursachen und wie Sie jede selbst prüfen."
 date: 2026-11-29
+updated: 2026-12-21
+faq:
+  - q: "Warum zeigt Google Ads weniger Conversions, als tatsächlich Anfragen ankommen?"
+    a: "Die häufigsten Gründe sind ein Cookie-Banner, der die Einwilligung nicht korrekt an Google weitergibt, ein fehlender oder falsch ausgelöster Conversion-Tag, eine fehlende Conversion-Verknüpfung und Anfragen per Telefon oder E-Mail, die gar nicht gemessen werden."
+  - q: "Wie lange dauert es, bis Conversions in Google Ads angezeigt werden?"
+    a: "Meist erscheinen Conversions innerhalb eines Tages. Google Ads ordnet sie dem Tag des Anzeigenklicks zu, nicht dem Tag der Anfrage. Zahlen der letzten Tage können sich deshalb noch nachträglich erhöhen."
+  - q: "Was bedeutet der Status Keine aktuellen Conversions?"
+    a: "Die Conversion-Aktion ist eingerichtet, hat aber in den letzten sieben Tagen keine Conversion erhalten. Das kann an fehlendem Traffic liegen oder daran, dass der Tag nicht mehr auslöst, etwa nach einer Änderung an der Website."
 ---
 
 Das Telefon klingelt, das Kontaktformular bringt Anfragen, der Shop verkauft. In Google Ads stehen trotzdem nur wenige oder gar keine Conversions. Das ist mehr als ein Schönheitsfehler: Smart Bidding optimiert auf genau diese Zahlen. Fehlen sie, steuert Google Ihr Budget auf Basis eines unvollständigen Bildes.
@@ -10,7 +18,7 @@ Die gute Nachricht ist, dass die Ursachen fast immer dieselben sind. Hier sind d
 
 ## 1. Der Conversion-Tag wird nie ausgelöst
 
-Der häufigste Fall: Der Tag ist eingerichtet, aber das Ereignis, auf das er wartet, passiert nie. Typisch ist eine Danke-Seite, die es gar nicht gibt, weil das Formular seine Bestätigung auf derselben Seite anzeigt. Oder ein Formular-Trigger, der auf einen klassischen Seitenwechsel wartet, während das Formular im Hintergrund abgeschickt wird.
+Der häufigste Fall: Der Tag ist eingerichtet, aber das Ereignis, auf das er wartet, passiert nie. Typisch ist eine Danke-Seite, die es gar nicht gibt, weil das Formular seine Bestätigung auf derselben Seite anzeigt. Oder ein Formular-Trigger, der auf einen klassischen Seitenwechsel wartet, während das Formular im Hintergrund abgeschickt wird. Welche Methode zu Ihrem Formular passt, erklärt der Artikel [Kontaktformular als Conversion tracken](/blog/kontaktformular-conversion-tracken/).
 
 **So prüfen Sie es:** Schicken Sie selbst eine Testanfrage ab und beobachten Sie im Google Tag Assistant, ob der Conversion-Tag dabei ausgelöst wird. Wenn nicht, liegt das Problem hier.
 
@@ -49,6 +57,8 @@ Viele Konten importieren Conversions aus Google Analytics 4 und haben gleichzeit
 Google Ads ordnet eine Conversion dem Tag des Klicks zu, nicht dem Tag des Abschlusses. Wer gestern geklickt und heute gekauft hat, erscheint unter gestern. Dazu kommen einige Stunden Verzögerung bei der Verarbeitung. Wer nur die letzten zwei Tage betrachtet, sieht deshalb fast immer zu wenig.
 
 **So prüfen Sie es:** Vergleichen Sie einen Zeitraum, der mindestens eine Woche zurückliegt, mit Ihren tatsächlichen Anfragen oder Bestellungen aus demselben Zeitraum.
+
+Wenn Sie die Conversion noch gar nicht eingerichtet haben, finden Sie die Schritte im Artikel [Google Ads Conversion Tracking einrichten](/blog/google-ads-conversion-tracking-einrichten/).
 
 ## Wann sich ein genauerer Blick lohnt
 

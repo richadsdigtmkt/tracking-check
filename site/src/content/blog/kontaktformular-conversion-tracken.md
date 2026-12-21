@@ -2,11 +2,20 @@
 title: "Kontaktformular als Conversion tracken: Danke-Seite oder Formular-Ereignis?"
 description: "Wie Sie Anfragen über Ihr Kontaktformular zuverlässig in Google Ads und GA4 messen, welche Methode zu Ihrer Website passt und wie Sie es selbst testen."
 date: 2026-12-06
+seoTitle: "Kontaktformular als Conversion tracken: 2 Wege"
+updated: 2026-12-21
+faq:
+  - q: "Wie tracke ich ein Kontaktformular ohne Danke-Seite?"
+    a: "Über das Ereignis, das beim erfolgreichen Absenden passiert: ein eigenes Ereignis des Formular-Plugins, eine sichtbare Erfolgsmeldung oder einen Eintrag im dataLayer. Im Google Tag Manager löst dieses Ereignis dann den Conversion-Tag aus."
+  - q: "Warum zählt Google Ads mehr Anfragen, als tatsächlich ankommen?"
+    a: "Häufige Gründe sind eine Danke-Seite, die auch ohne Absenden erreichbar ist, ein Formular-Trigger, der auch bei fehlerhaften Eingaben auslöst, oder eine doppelte Einbindung über GA4-Import und eigenen Google-Ads-Tag."
+  - q: "Kann ich Contact Form 7 mit dem Google Tag Manager tracken?"
+    a: "Ja. Contact Form 7 löst nach erfolgreichem Senden das Browser-Ereignis wpcf7mailsent aus. Ein kleines Skript im Tag Manager schreibt es in den dataLayer, und ein Trigger auf dieses Ereignis startet den Conversion-Tag."
 ---
 
 Für die meisten kleinen Unternehmen ist das Kontaktformular die wichtigste Conversion überhaupt. Trotzdem ist es die, die am häufigsten falsch oder gar nicht gemessen wird. Google Ads sieht dann Klicks, aber keine Anfragen, und Smart Bidding hat nichts, woraus es lernen kann.
 
-Es gibt zwei übliche Wege, ein Formular zu messen. Welcher der richtige ist, hängt davon ab, wie Ihr Formular nach dem Absenden reagiert.
+Wie Sie die Conversion-Aktion selbst in Google Ads anlegen, erklärt der Artikel [Google Ads Conversion Tracking einrichten](/blog/google-ads-conversion-tracking-einrichten/). Hier geht es um die Frage, wann der Tag auslösen soll. Es gibt zwei übliche Wege, ein Formular zu messen. Welcher der richtige ist, hängt davon ab, wie Ihr Formular nach dem Absenden reagiert.
 
 ## Weg 1: Die Danke-Seite
 
@@ -37,7 +46,7 @@ Gemessen wird stattdessen das Ereignis, das beim erfolgreichen Absenden passiert
 
 Wenn Ihr Formular bereits auf eine Danke-Seite weiterleitet und diese sauber versteckt ist, ist die Danke-Seite der einfachere und robustere Weg. Zeigt Ihr Formular die Bestätigung auf derselben Seite an, ist das Formular-Ereignis die richtige Wahl. Eine Danke-Seite nur für das Tracking nachzurüsten, ist ebenfalls eine saubere Lösung, wenn Ihr System das einfach erlaubt.
 
-Unabhängig vom Weg gilt: Die Messung muss auch mit dem Cookie-Banner zusammenarbeiten. Mit Consent Mode v2 erhält Google die Conversion bei Zustimmung vollständig und bei Ablehnung als anonymes Signal, das für die Modellierung genutzt wird.
+Unabhängig vom Weg gilt: Die Messung muss auch mit dem Cookie-Banner zusammenarbeiten. Mit Consent Mode v2 erhält Google die Conversion bei Zustimmung vollständig und bei Ablehnung als anonymes Signal, das für die Modellierung genutzt wird. Ob das auf Ihrer Website funktioniert, zeigt der Artikel [Consent Mode v2 testen](/blog/consent-mode-v2-pruefen/).
 
 ## So testen Sie es selbst
 

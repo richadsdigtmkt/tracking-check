@@ -1,7 +1,17 @@
 ---
 title: "Google Ads Conversion Tracking einrichten: so geht es sauber"
-description: "Conversion-Aktion anlegen, Tag über den Google Tag Manager einbauen, Consent Mode v2 berücksichtigen und testen: die Schritte, die bei kleinen Unternehmen am häufigsten schiefgehen."
+description: "Google Ads Conversion Tracking einrichten: Conversion-Aktion anlegen, Tag im Google Tag Manager einbauen, Consent Mode v2 beachten und richtig testen."
 date: 2026-12-20
+seoTitle: "Google Ads Conversion Tracking einrichten: Anleitung"
+faq:
+  - q: "Wie lange dauert es, bis Conversions in Google Ads erscheinen?"
+    a: "Der Status der Conversion-Aktion wechselt meist innerhalb einiger Stunden auf Aktiv. Einzelne Conversions erscheinen in der Regel innerhalb eines Tages in den Berichten. Wechselt der Status nach ein bis zwei Tagen mit echtem Traffic nicht, stimmt etwas an der Einrichtung nicht."
+  - q: "Brauche ich für Conversion Tracking den Google Tag Manager?"
+    a: "Nein, der Google-Tag kann auch direkt im Quellcode stehen. Der Tag Manager macht es aber deutlich einfacher, Auslöser, Einwilligung und spätere Änderungen an einer Stelle zu verwalten und vor dem Veröffentlichen zu testen."
+  - q: "Google-Ads-Tag oder Import aus GA4: was ist besser?"
+    a: "Der eigene Google-Ads-Tag liefert die Daten schneller und genauer an Google Ads. Der Import aus GA4 ist bequem, wenn GA4 bereits sauber misst. Wichtig ist, nicht beide Wege gleichzeitig als primäre Conversion zu nutzen, sonst wird doppelt gezählt."
+  - q: "Was sind Enhanced Conversions?"
+    a: "Enhanced Conversions ergänzen die Conversion um verschlüsselte Kundendaten wie die E-Mail-Adresse aus dem Formular. Google kann Conversions dadurch auch dann zuordnen, wenn Cookies fehlen. Sie werden zusätzlich zum normalen Conversion Tracking eingerichtet."
 ---
 
 Ohne Conversion Tracking weiß Google Ads nur, wer geklickt hat, nicht, wer danach angefragt oder gekauft hat. Damit fehlt Ihnen die wichtigste Zahl für die Bewertung Ihrer Kampagnen, und Smart Bidding hat nichts, woraus es lernen kann.

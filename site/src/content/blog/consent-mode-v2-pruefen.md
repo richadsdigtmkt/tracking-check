@@ -1,8 +1,8 @@
 ---
 title: "Consent Mode v2 testen: kostenloser Check und 5 Warnzeichen"
-description: "Consent Mode v2 kostenlos testen: Der Check zeigt in 30 Sekunden, ob Ihre Website Einwilligungssignale an Google sendet. Plus 5 Warnzeichen und die Prüfung im Browser."
+description: "Consent Mode v2 kostenlos testen: Der Check zeigt in 30 Sekunden, ob Ihre Website Einwilligungssignale an Google sendet. Plus 5 Warnzeichen."
 date: 2026-11-17
-updated: 2026-12-14
+updated: 2026-12-21
 checker: true
 faq:
   - q: "Wie kann ich Consent Mode v2 kostenlos testen?"
@@ -13,6 +13,7 @@ faq:
     a: "Für Nutzer im Europäischen Wirtschaftsraum verlangt Google die Einwilligungssignale seit März 2024. Seit Juli 2024 gilt Googles EU-Richtlinie zur Nutzereinwilligung auch für Nutzer in der Schweiz. Wer Besucher aus Deutschland oder Österreich hat oder Remarketing und Conversion-Modellierung nutzen will, sollte Consent Mode v2 auch auf Schweizer Websites einrichten."
   - q: "Was ist der Unterschied zwischen Basic und Advanced Mode?"
     a: "Im Basic Mode laden die Google-Tags erst nach der Zustimmung. Im Advanced Mode laden sie sofort, senden vor der Zustimmung aber nur Signale ohne Cookies, mit denen Google fehlende Conversions schätzen kann."
+seoTitle: "Consent Mode v2 testen: kostenloser Check"
 ---
 
 Viele Websites haben einen Cookie-Banner, und trotzdem stimmt das Tracking nicht. Entweder werden Daten erfasst, bevor der Besucher zugestimmt hat, oder Google Ads bekommt nach der Zustimmung nicht die Signale, die es braucht. Beides fällt im Alltag kaum auf, kostet aber Geld: im ersten Fall durch ein rechtliches Risiko, im zweiten durch Kampagnen, die mit lückenhaften Daten optimiert werden.
@@ -78,6 +79,8 @@ Wenn Sie das nicht selbst machen möchten: Der [Test oben auf dieser Seite](#con
 - **Der Test auf dieser Seite:** prüft zusätzlich, ob vor der Einwilligung schon Cookies gesetzt werden, ob nach der Zustimmung die richtigen Signale ankommen und welche Conversions erkannt werden.
 
 Kein automatischer Test ersetzt einen Blick in den Google Tag Manager. Für eine erste Einschätzung reicht er aber fast immer.
+
+Nutzen Sie Borlabs Cookie auf WordPress, finden Sie die typischen Fehler im Artikel [Borlabs Cookie und Consent Mode v2](/blog/borlabs-cookie-consent-mode-v2/). Wie die Conversion selbst eingerichtet wird, steht unter [Google Ads Conversion Tracking einrichten](/blog/google-ads-conversion-tracking-einrichten/).
 
 ## Was tun, wenn der Test Probleme findet?
 
