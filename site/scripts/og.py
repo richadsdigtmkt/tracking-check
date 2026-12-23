@@ -24,7 +24,7 @@ def page(title, kicker):
     <div class="foot"><img src="data:image/jpeg;base64,{avatar}"><div><b>Ricard Rodríguez</b> · Tracking &amp; Google Ads · tracking-check.de</div></div>
     </div></body></html>"""
 
-jobs = [('public/og/default.jpg', 'Misst Ihr Tracking sauber, und erst nach der Einwilligung?', 'Kostenloser Consent Mode v2 Test')]
+jobs = [('public/og/default.jpg', 'Ist Ihr Tracking sauber und misst nur mit Zustimmung?', 'Kostenloser Consent Mode v2 Test')]
 for f in sorted(glob.glob('src/content/blog/*.md')):
     fm = open(f).read().split('---\n')[1]
     title = re.search(r'^title: "(.*)"', fm, re.M).group(1)
