@@ -1,0 +1,50 @@
+# Despliega la herramienta de competencia en Google Ads (carpeta competencia/) como servicio
+# "competencia-check" en Cloud Run. Usa los mismos secretos GCP_PROJECT y GCP_SA_KEY que Tracking-Check y,
+# además, DATAFORSEO_LOGIN y DATAFORSEO_PASSWORD (credenciales de API de DataForSEO).
+# El webhook de la hoja de leads se copia del servicio tracking-check, así no hay que escribirlo dos veces.
+name: Deploy Competencia-Check
+on:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci && npm test
+        working-directory: competencia
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.GCP_SA_KEY }}
+      - uses: google-github-actions/setup-gcloud@v2
+      - name: Preparar variables
+        env:
+          DFS_LOGIN: ${{ secrets.DATAFORSEO_LOGIN }}
+          DFS_PASSWORD: ${{ secrets.DATAFORSEO_PASSWORD }}
+        run: |
+          if [ -z "$DFS_LOGIN" ] || [ -z "$DFS_PASSWORD" ]; then echo "Faltan los secretos DATAFORSEO_LOGIN y DATAFORSEO_PASSWORD"; exit 1; fi
+          gcloud run services describe tracking-check --project "${{ secrets.GCP_PROJECT }}" --region europe-west1 --format=json > /tmp/tc.json
+          HOOK_URL=$(jq -r '.spec.template.spec.containers[0].env[]? | select(.name=="LEAD_WEBHOOK_URL") | .value' /tmp/tc.json)
+          HOOK_SECRET=$(jq -r '.spec.template.spec.containers[0].env[]? | select(.name=="LEAD_WEBHOOK_SECRET") | .value' /tmp/tc.json)
+          rm /tmp/tc.json
+          if [ -z "$HOOK_URL" ]; then echo "El servicio tracking-check no tiene LEAD_WEBHOOK_URL"; exit 1; fi
+          echo "::add-mask::$HOOK_SECRET"
+          jq -n --arg login "$DFS_LOGIN" --arg pass "$DFS_PASSWORD" --arg hook "$HOOK_URL" --arg secret "$HOOK_SECRET" '{
+            DFS_LOGIN: $login, DFS_PASSWORD: $pass, LEAD_WEBHOOK_URL: $hook, LEAD_WEBHOOK_SECRET: $secret,
+            ALLOWED_ORIGINS: "https://richadsdigitalmarketing.com,https://www.richadsdigitalmarketing.com",
+            REPORTS_PER_DAY: "10", REPORTS_PER_IP: "2", REPORTS_PER_EMAIL: "2", KEYWORDS: "30", USD_EUR: "0.88"
+          }' > "$RUNNER_TEMP/env.json"
+      - name: Desplegar
+        run: |
+          gcloud run deploy competencia-check --source competencia --project "${{ secrets.GCP_PROJECT }}" \
+            --region europe-west1 --allow-unauthenticated --memory 512Mi --cpu 1 \
+            --concurrency 10 --timeout 180 --max-instances 1 \
+            --env-vars-file "$RUNNER_TEMP/env.json"
+          rm -f "$RUNNER_TEMP/env.json"
+          gcloud run services describe competencia-check --project "${{ secrets.GCP_PROJECT }}" --region europe-west1 --format='value(status.url)'

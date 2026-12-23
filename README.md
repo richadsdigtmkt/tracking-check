@@ -87,3 +87,23 @@ Banner/CMP (unos 20 proveedores), GTM y GA4 duplicados, tag de Google Ads, event
 Los eventos se leen del contenedor público de GTM (gtm.js): nunca se envía un formulario de la web analizada, para no generar leads ni conversiones falsas. Por eso no puede confirmar que el evento llegue de verdad al enviar, solo que está montado.
 
 Limitaciones: analiza solo la URL introducida, webs con anti-bots estricto pueden bloquearlo, y el server-side tagging con dominio propio se detecta solo en parte.
+
+## Herramienta de competencia en Google Ads (`competencia/`)
+
+Lead magnet de richadsdigitalmarketing.com (páginas `/es/herramientas/competencia-google-ads/` y `/de/tools/google-ads-wettbewerb/`). El prospecto pone su web, el mercado y hasta tres competidores; el servicio saca de DataForSEO las keywords de su web (Keyword Planner) y busca las 30 principales en Google en escritorio y móvil para ver quién sale en los anuncios. En la página ve un adelanto y el informe completo le llega por email desde el Apps Script de la hoja de leads (pestaña "Competencia").
+
+| Pieza | Dato |
+|---|---|
+| Servicio | `competencia-check` en Cloud Run, europe-west1, una sola instancia |
+| Coste | unos 0,21 USD por informe nuevo (1 consulta de Keyword Planner a 0,09 y 60 SERP en directo a 0,002); los repetidos en 7 días salen de la caché |
+| Topes | `REPORTS_PER_DAY` (10 informes nuevos al día), `REPORTS_PER_IP` y `REPORTS_PER_EMAIL` (2 al día). Al llegar al tope diario el lead se guarda igual, marcado como "pendiente", para hacerlo a mano |
+| Secretos del repo | `DATAFORSEO_LOGIN` y `DATAFORSEO_PASSWORD` (API Access de DataForSEO), además de `GCP_PROJECT` y `GCP_SA_KEY` |
+| Webhook | Se copia del servicio tracking-check al desplegar |
+
+Desplegar: pestaña Actions, workflow **Deploy Competencia-Check**. Al terminar, el último paso imprime la URL del servicio: va en `COMPETENCIA_API` de `src/config.ts` en el repo de la web.
+
+Apps Script: el `Code.gs` de `server/apps-script` incluye la función `competencia`. Hay que pegar el archivo nuevo en el proyecto de Apps Script de la hoja, conservando el `SECRET` que ya tiene, y publicar una versión nueva de la misma implementación (Implementar > Gestionar implementaciones > editar > Nueva versión), para que la URL no cambie.
+
+El tope real de gasto es el saldo de DataForSEO: sin recarga automática, cuando se acaba el saldo el servicio responde con error y no se gasta nada más.
+
+Probar en local: `cd competencia && npm install && npm test`.

@@ -9,6 +9,7 @@ const NOTIFY_EMAIL = 'richadsdigitalmarketing@gmail.com';
 function doPost(e) {
   const data = JSON.parse((e && e.postData && e.postData.contents) || '{}');
   if (data.secret !== SECRET) return ContentService.createTextOutput('forbidden');
+  if (data.source === 'competencia') return competencia(data);
 
   const f = data.facts || {};
   const ids = f.ids || {};
@@ -37,6 +38,36 @@ function doPost(e) {
     replyTo: data.email || NOTIFY_EMAIL,
     subject: (data.source === 'kontakt' ? 'Nueva consulta: ' : 'Nuevo lead del checker: ') + (data.url || data.company || data.email),
     body: lines.join('\n'),
+  });
+  return ContentService.createTextOutput('ok');
+}
+
+// Herramienta de competencia en Google Ads (richadsdigitalmarketing.com).
+// Guarda el lead en la pestaña "Competencia", envía el informe al prospecto y avisa a Ricard.
+function competencia(data) {
+  const book = SpreadsheetApp.openById(SHEET_ID);
+  let sheet = book.getSheetByName('Competencia');
+  if (!sheet) {
+    sheet = book.insertSheet('Competencia');
+    sheet.appendRow(['Fecha', 'Idioma', 'Nombre', 'Email', 'Teléfono', 'Dominio', 'Competidores indicados', 'Resultado', 'Resumen', 'Informe enviado']);
+  }
+  let sent = 'no';
+  if (data.reportHtml && data.email) {
+    MailApp.sendEmail({
+      to: data.email,
+      replyTo: NOTIFY_EMAIL,
+      name: 'Ricard | RichAds Digital Marketing',
+      subject: data.reportSubject || 'Informe de competencia en Google Ads',
+      htmlBody: data.reportHtml,
+    });
+    sent = 'sí';
+  }
+  sheet.appendRow([data.receivedAt, data.lang, data.name, data.email, data.phone, data.url, data.headline, data.level, data.message, sent]);
+  MailApp.sendEmail({
+    to: NOTIFY_EMAIL,
+    replyTo: data.email || NOTIFY_EMAIL,
+    subject: 'Nuevo lead de la herramienta de competencia: ' + (data.url || data.email),
+    body: ['Nombre: ' + (data.name || ''), 'Email: ' + (data.email || ''), 'Idioma: ' + (data.lang || ''), 'Informe enviado al prospecto: ' + sent, '', data.message || ''].join('\n'),
   });
   return ContentService.createTextOutput('ok');
 }
