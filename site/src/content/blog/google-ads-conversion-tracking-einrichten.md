@@ -2,6 +2,7 @@
 title: "Google Ads Conversion Tracking einrichten: so geht es sauber"
 description: "Google Ads Conversion Tracking einrichten: Conversion-Aktion anlegen, Tag im Google Tag Manager einbauen, Consent Mode v2 beachten und richtig testen."
 date: 2026-12-20
+updated: 2026-12-29
 seoTitle: "Google Ads Conversion Tracking einrichten: Anleitung"
 faq:
   - q: "Wie lange dauert es, bis Conversions in Google Ads erscheinen?"
@@ -58,7 +59,7 @@ Sie brauchen zwei Tags:
 
 Entscheidend ist der Auslöser für den zweiten Tag. Er muss genau dann reagieren, wenn die Conversion wirklich passiert ist: beim Aufruf der Danke-Seite oder beim Ereignis „Formular erfolgreich gesendet“. Welche Variante zu Ihrem Formular passt, erklärt der Artikel [Kontaktformular als Conversion tracken](/blog/kontaktformular-conversion-tracken/).
 
-Bei einem Shop übergeben Sie zusätzlich den Bestellwert, die Währung und die Bestellnummer. Die Bestellnummer verhindert, dass ein Neuladen der Bestätigungsseite den Kauf doppelt zählt.
+Bei einem Shop übergeben Sie zusätzlich den Bestellwert, die Währung und die Bestellnummer. Die Bestellnummer verhindert, dass ein Neuladen der Bestätigungsseite den Kauf doppelt zählt. Wenn Ihr Formular oder Checkout eine E-Mail-Adresse abfragt, lohnen sich zusätzlich [Enhanced Conversions](/blog/enhanced-conversions-google-ads/).
 
 ## Schritt 4: Consent Mode v2 nicht vergessen
 
