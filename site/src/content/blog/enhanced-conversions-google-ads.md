@@ -1,7 +1,7 @@
 ---
 title: "Enhanced Conversions in Google Ads: was sie bringen und wann sie sich lohnen"
 seoTitle: "Enhanced Conversions: Nutzen und Einrichtung"
-description: "Enhanced Conversions holen Conversions zurück, die durch fehlende Cookies verloren gehen: wie sie funktionieren, wann sie sich lohnen und wie die Einrichtung abläuft."
+description: "Enhanced Conversions holen Conversions zurück, die ohne Cookies verloren gehen. Wie sie funktionieren, wann sie sich lohnen und wie man sie einrichtet."
 date: 2026-12-30
 faq:
   - q: "Was sind Enhanced Conversions in Google Ads?"
